@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Klyro – Att äta bra ska vara enkelt</title>
+  <meta name="description" content="Klyro planerar veckans middagar åt dig. Färdig vecka med riktig mat, inköpslista som skapar sig själv och recept steg för steg." />
+  <meta name="theme-color" content="#F2EDE3" />
+  <meta property="og:title" content="Klyro – Att äta bra ska vara enkelt" />
+  <meta property="og:description" content="Klyro is the health app that makes nutrition simple for everyone." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/klyro-mark.png" />
+  <link rel="apple-touch-icon" href="assets/klyro-mark.png" />
+  <!-- Signaturtypsnitt (bara bokstäverna i namnet laddas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&text=LudvigForsman%20&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="brand" aria-label="Klyro, till början">
+        <img src="assets/klyro-logo.png" alt="Klyro" class="brand__logo" width="325" height="110" />
+      </a>
+      <nav class="nav__links" aria-label="Huvudmeny">
+        <a href="#sa-funkar-det">Så funkar det</a>
+        <a href="#appen">Appen</a>
+        <a href="#om-oss">Om oss</a>
+      </nav>
+      <a href="#ladda-ned" class="pill pill--primary pill--sm">Ladda ned</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <h1 class="hero__title reveal">Att äta bra ska<br />vara <em>enkelt.</em></h1>
+          <p class="hero__lead reveal">Klyro planerar veckans middagar åt dig. Riktig mat, en inköpslista som skapar sig själv och recept som guidar dig steg för steg.</p>
+          <div class="hero__ctas reveal">
+            <a href="#sa-funkar-det" class="text-link"><span class="text-link__label">Så funkar det</span> <span class="text-link__arrow" aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <!-- QR till App Store -->
+        <div class="hero__qr reveal">
+          <a class="qr-card qr-card--hero" id="qrHero" href="#" target="_blank" rel="noopener" aria-label="Ladda ned Klyro i App Store">
+            <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+            <div class="qr-card__head">
+              <span class="mono-label">Ladda ned Klyro</span>
+              <span class="mono-label live"><span class="dot"></span>App Store</span>
+            </div>
+            <div class="qr-card__code">
+              <svg class="js-qr" role="img" aria-label="QR-kod till Klyro i App Store"></svg>
+              <span class="qr-card__logo" aria-hidden="true"><img src="assets/klyro-mark.png" alt="" /></span>
+              <span class="scanline" aria-hidden="true"></span>
+            </div>
+            <div class="qr-card__foot">
+              <span class="qr-card__hint"><span class="hint-desktop">Skanna med mobilkameran</span><span class="hint-touch">Tryck för att öppna App Store</span></span>
+              <svg class="qr-card__apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+            </div>
+          </a>
+        </div>
+      </div>
+      <a href="#fragorna" class="scroll-cue" aria-label="Scrolla ned"><span></span></a>
+    </section>
+
+    <!-- ============ FRÅGORNA ============ -->
+    <section class="questions section--alt" id="fragorna">
+      <div class="wrap">
+        <p class="mono-label reveal">Där de flesta fastnar</p>
+        <h2 class="section-title reveal">Att äta bra borde inte kräva planering, kunskap och en timme i butiken varje vecka.</h2>
+        <ul class="q-list">
+          <li class="q reveal"><span class="q__idx">01</span><span class="q__text"><span>Vad ska vi äta i kväll?</span></span><span class="q__check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span></li>
+          <li class="q reveal"><span class="q__idx">02</span><span class="q__text"><span>Vad behöver vi handla?</span></span><span class="q__check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span></li>
+          <li class="q reveal"><span class="q__idx">03</span><span class="q__text"><span>Är det här ens bra mat?</span></span><span class="q__check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span></li>
+        </ul>
+        <p class="questions__answer reveal">Klyro tar bort de frågorna.</p>
+      </div>
+    </section>
+
+    <!-- ============ SÅ FUNKAR DET ============ -->
+    <section class="how" id="sa-funkar-det">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="mono-label reveal">Så funkar det</p>
+          <h2 class="section-title reveal">Berätta en gång.<br />Sedan sköter Klyro resten.</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <div class="step__body">
+              <h3>Berätta vad du inte äter</h3>
+              <p>Du anger en gång vad du inte äter och vilka allergier som finns. Mer behövs inte.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <div class="step__body">
+              <h3>Få en färdig vecka</h3>
+              <p>Klyro planerar veckans middagar åt dig, med riktig mat.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <div class="step__body">
+              <h3>Inköpslistan skapas av sig själv</h3>
+              <p>Allt du behöver för veckan hamnar på listan. Bocka av medan du handlar.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">04</span>
+            <div class="step__body">
+              <h3>Laga, byt och låt appen lära sig</h3>
+              <p>Recepten guidar dig steg för steg, och vill du byta en middag gör du det med ett tryck. Ju mer du använder appen, desto bättre lär den sig vad ni tycker om.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ APPEN (interaktiv demo) ============ -->
+    <section class="app section--alt" id="appen">
+      <div class="wrap app__inner">
+        <div class="app__copy">
+          <p class="mono-label reveal">Appen</p>
+          <h2 class="section-title reveal">Hela veckan i fickan.</h2>
+          <p class="lead reveal">Prova själv. Byt en middag, bocka av varor eller bläddra genom ett recept, precis som i appen.</p>
+
+          <div class="segmented reveal" role="tablist" aria-label="Visa del av appen">
+            <span class="segmented__marker" aria-hidden="true"></span>
+            <button role="tab" aria-selected="true" data-tab="week">Veckan</button>
+            <button role="tab" aria-selected="false" data-tab="list">Inköpslista</button>
+            <button role="tab" aria-selected="false" data-tab="recipe">Recept</button>
+          </div>
+
+          <ul class="app__points reveal">
+            <li data-for="week"><b>Färdig vecka.</b> Sju middagar med riktig mat, planerade efter det ni äter.</li>
+            <li data-for="list"><b>Inköpslista.</b> Skapas av sig själv utifrån veckans middagar.</li>
+            <li data-for="recipe"><b>Steg för steg.</b> Recepten guidar dig hela vägen till bordet.</li>
+          </ul>
+          <p class="app__note mono-label reveal">Exempelrätter i demon</p>
+        </div>
+
+        <div class="phone-wrap reveal">
+          <div class="phone" id="phone">
+            <div class="phone__notch"></div>
+            <div class="phone__screen">
+
+              <!-- Veckan -->
+              <div class="screen is-active" data-screen="week">
+                <div class="screen__head">
+                  <span class="mono-label">Vecka 49</span>
+                  <h4>Veckans middagar</h4>
+                </div>
+                <ul class="week" id="week"></ul>
+              </div>
+
+              <!-- Inköpslista -->
+              <div class="screen" data-screen="list">
+                <div class="screen__head">
+                  <span class="mono-label">Inköpslista</span>
+                  <h4><span id="listCount">0</span> av <span id="listTotal">0</span> klara</h4>
+                </div>
+                <div class="basket" aria-hidden="true">
+                  <div class="basket__drop" id="basketDrop"></div>
+                  <svg viewBox="0 0 120 80" class="basket__svg">
+                    <path d="M30 26 C36 6, 84 6, 90 26" fill="none" stroke="hsl(28 45% 35%)" stroke-width="3" stroke-linecap="round" />
+                    <path d="M14 28h92l-10 44H24z" fill="hsl(28 45% 35% / .1)" stroke="hsl(28 45% 35%)" stroke-width="2.5" stroke-linejoin="round" />
+                    <path d="M40 34v30M60 34v30M80 34v30" stroke="hsl(28 45% 35% / .4)" stroke-width="2" />
+                  </svg>
+                </div>
+                <div class="meter"><i id="listMeter"></i></div>
+                <ul class="list" id="list"></ul>
+                <div class="undo" id="undo" role="status">
+                  <span id="undoText">Bockade av</span>
+                  <button type="button" id="undoBtn">Ångra</button>
+                </div>
+              </div>
+
+              <!-- Recept -->
+              <div class="screen" data-screen="recipe">
+                <div class="screen__head">
+                  <span class="mono-label">Recept · Ugnsbakad lax</span>
+                  <h4>Steg <span id="stepNow">1</span> av <span id="stepTotal">5</span></h4>
+                </div>
+                <div class="recipe" id="recipe"></div>
+                <div class="recipe__nav">
+                  <button type="button" class="pill pill--secondary pill--xs" id="stepPrev">Tillbaka</button>
+                  <button type="button" class="pill pill--primary pill--xs" id="stepNext">Nästa steg</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="phone-floor" aria-hidden="true"><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UPPDRAG ============ -->
+    <section class="mission">
+      <div class="wrap">
+        <p class="mono-label reveal">Vårt uppdrag</p>
+        <p class="mission__big">
+          <span class="reveal">Att göra det enkelt att äta bra.</span>
+          <span class="reveal muted">Mindre ultraprocessat.</span>
+          <span class="reveal muted">Mer riktig mat.</span>
+          <span class="reveal muted">Utan att du behöver tänka på det.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ OM OSS / MÖT LUDVIG ============ -->
+    <section class="about section--alt" id="om-oss">
+      <div class="wrap about__inner">
+        <figure class="founder reveal" id="founder">
+          <div class="founder__frame">
+            <img src="assets/ludvig-forssman.jpg" alt="Ludvig Forssman, grundare av Klyro" width="900" height="1054" loading="lazy" />
+            <span class="founder__scan" aria-hidden="true"></span>
+            <figcaption class="founder__tag founder__tag--bottom">
+              <strong>Ludvig Forssman</strong>
+              <span class="mono-label">Klyro</span>
+            </figcaption>
+          </div>
+          <span class="corner c1" aria-hidden="true"></span><span class="corner c2" aria-hidden="true"></span>
+          <span class="corner c3" aria-hidden="true"></span><span class="corner c4" aria-hidden="true"></span>
+        </figure>
+
+        <div class="about__copy">
+          <p class="mono-label reveal">Om oss</p>
+          <h2 class="section-title reveal">Möt Ludvig bakom Klyro</h2>
+          <p class="about__lead reveal">För mig borde det inte kräva planering, kunskap och en timme i butiken varje vecka för att äta bra. Ändå är det där de flesta fastnar: vad ska vi äta i kväll, vad behöver vi handla, och är det här ens bra mat?</p>
+          <p class="reveal">Därför byggde jag Klyro. Du berättar en gång vad du inte äter och vilka allergier som finns, och sedan får du en färdig vecka med riktig mat. Ju mer du använder appen, desto bättre lär den sig vad ni tycker om.</p>
+          <div class="signature reveal">
+            <div>
+              <strong class="signature__name">Ludvig Forssman</strong>
+              <span class="mono-label">Grundare, Klyro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LADDA NED ============ -->
+    <section class="download" id="ladda-ned">
+      <div class="download__glow" aria-hidden="true"></div>
+      <div class="wrap download__inner">
+        <div class="download__copy">
+          <p class="mono-label reveal">Ladda ned</p>
+          <h2 class="section-title reveal">Din första vecka är<br />ett skanna bort.</h2>
+          <p class="lead reveal">Rikta mobilkameran mot koden för att ladda ned Klyro från App Store. Sitter du redan i mobilen? Tryck på knappen nedan.</p>
+          <div class="stores reveal">
+            <!-- Länken sätts i CONFIG i script.js -->
+            <a class="store" id="appStoreBtn" href="#" aria-label="Ladda ned i App Store">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+              <span><small>Ladda ned i</small>App Store</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="qr-card reveal" id="qrCard">
+          <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+          <div class="qr-card__code">
+            <svg id="qr" class="js-qr" role="img" aria-label="QR-kod för att ladda ned Klyro"></svg>
+            <span class="qr-card__logo" aria-hidden="true"><img src="assets/klyro-mark.png" alt="" /></span>
+            <span class="scanline" aria-hidden="true"></span>
+          </div>
+          <div class="qr-card__foot">
+            <span class="mono-label">Skanna med kameran</span>
+            <span class="mono-label live"><span class="dot"></span>Klyro</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__grid-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#top" class="brand" aria-label="Klyro, till början">
+            <img src="assets/klyro-logo.png" alt="Klyro" class="brand__logo" width="325" height="110" />
+          </a>
+          <p>Klyro is the health app that makes nutrition simple for everyone.</p>
+          <a class="store store--dark js-appstore" href="#" target="_blank" rel="noopener" aria-label="Ladda ned i App Store">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+            <span><small>Ladda ned i</small>App Store</span>
+          </a>
+        </div>
+
+        <nav class="footer__col" aria-label="Sidan">
+          <span class="mono-label">Sidan</span>
+          <a href="#top">Start</a>
+          <a href="#sa-funkar-det">Så funkar det</a>
+          <a href="#appen">Appen</a>
+          <a href="#om-oss">Om oss</a>
+        </nav>
+
+        <nav class="footer__col" aria-label="Appen">
+          <span class="mono-label">Appen</span>
+          <a href="#ladda-ned">Ladda ned</a>
+          <a class="js-appstore" href="#" target="_blank" rel="noopener">App Store <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+
+      <div class="footer__word" aria-hidden="true">Klyro</div>
+
+      <div class="footer__bottom">
+        <p class="mono-label">© <span id="year"></span> Klyro · Alla rättigheter förbehållna</p>
+        <a href="#top" class="footer__totop">Till toppen <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
