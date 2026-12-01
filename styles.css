@@ -127,7 +127,21 @@ h1, h2, h3, h4 {
 /* ---------- Brand ---------- */
 .brand { display: inline-flex; align-items: center; gap: 10px; }
 .brand__logo { height: 34px; width: auto; display: block; }
+/* Nav-logga: kapsel-K + "lyro" i vanlig text, i samma höjd som ett ord */
+.brand--nav { gap: 0.06em; align-items: baseline; font-size: 34px; line-height: 1; }
+.brand__k {
+  display: block; width: auto;
+  height: 24px;                              /* reserv för äldre webbläsare */
+  height: calc(1cap * 296 / 292);     /* K:et = höjden på "l" (versalhöjd) */
+  margin-bottom: calc(-1cap * 2 / 292); /* K:ets nederkant på textens baslinje */
+}
+.brand__lyro {
+  font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* runda former som kapslarna */
+  font-size: 1em; font-weight: 550; letter-spacing: -0.02em; line-height: 1;
+  color: #D49B60; /* samma ljusbruna som accentkapseln i K:et */
+}
 .footer .brand__logo { height: 34px; filter: brightness(0) invert(1); opacity: .92; }
+.footer .brand__k { filter: brightness(1.25); } /* lite ljusare K mot mörk bakgrund */
 
 /* ---------- Nav ---------- */
 .nav {

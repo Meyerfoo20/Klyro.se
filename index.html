@@ -11,19 +11,21 @@
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="assets/klyro-mark.png" />
   <link rel="apple-touch-icon" href="assets/klyro-mark.png" />
-  <!-- Signaturtypsnitt (bara bokstäverna i namnet laddas) -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&text=LudvigForsman%20&display=swap" />
+  <!-- Loggans typsnitt för "lyro" (bara de fyra bokstäverna laddas) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@550&text=lyro&display=swap" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a href="#top" class="brand" aria-label="Klyro, till början">
-        <img src="assets/klyro-logo.png" alt="Klyro" class="brand__logo" width="325" height="110" />
+      <a href="#top" class="brand brand--nav" aria-label="Klyro, till början">
+        <img src="assets/klyro-k.svg" alt="" class="brand__k" width="210" height="296" />
+        <span class="brand__lyro" aria-hidden="true">lyro</span>
       </a>
       <nav class="nav__links" aria-label="Huvudmeny">
         <a href="#sa-funkar-det">Så funkar det</a>
@@ -58,7 +60,7 @@
             </div>
             <div class="qr-card__code">
               <svg class="js-qr" role="img" aria-label="QR-kod till Klyro i App Store"></svg>
-              <span class="qr-card__logo" aria-hidden="true"><img src="assets/klyro-mark.png" alt="" /></span>
+              <span class="qr-card__logo" aria-hidden="true"><img src="assets/klyro-mark.png" alt="" style="height: 35px;"></span>
               <span class="scanline" aria-hidden="true"></span>
             </div>
             <div class="qr-card__foot">
@@ -68,7 +70,6 @@
           </a>
         </div>
       </div>
-      <a href="#fragorna" class="scroll-cue" aria-label="Scrolla ned"><span></span></a>
     </section>
 
     <!-- ============ FRÅGORNA ============ -->
@@ -288,8 +289,9 @@
     <div class="wrap">
       <div class="footer__top">
         <div class="footer__brand">
-          <a href="#top" class="brand" aria-label="Klyro, till början">
-            <img src="assets/klyro-logo.png" alt="Klyro" class="brand__logo" width="325" height="110" />
+          <a href="#top" class="brand brand--nav" aria-label="Klyro, till början">
+            <img src="assets/klyro-k.svg" alt="" class="brand__k" width="210" height="296" />
+            <span class="brand__lyro" aria-hidden="true">lyro</span>
           </a>
           <p>Klyro is the health app that makes nutrition simple for everyone.</p>
           <a class="store store--dark js-appstore" href="#" target="_blank" rel="noopener" aria-label="Ladda ned i App Store">
