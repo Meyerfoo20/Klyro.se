@@ -234,6 +234,19 @@ section { position: relative; }
 .text-link:hover .text-link__label { text-underline-offset: 9px; }
 .hint-touch { display: none; }
 @media (hover: none) { .hint-desktop { display: none; } .hint-touch { display: inline; } }
+
+/* ---------- Mobil: knapp i stället för QR-kod ---------- */
+.only-mobile { display: none; }
+.store.store--mobile { display: none; }
+.store.store--accent { background: hsl(var(--dinner-accent)); color: hsl(var(--dinner-card)); box-shadow: 0 10px 30px -12px hsl(var(--dinner-accent) / .7); }
+.store.store--accent small { color: hsl(var(--dinner-card) / .75); }
+@media (max-width: 720px), (hover: none) and (pointer: coarse) {
+  .store.store--mobile { display: inline-flex; }
+  .hero__ctas { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .hero__qr, #qrCard, .only-desktop { display: none; }
+  .only-mobile { display: inline; }
+  .download__inner { grid-template-columns: 1fr; }
+}
 .text-link__arrow {
   display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
   border: 1px solid hsl(var(--dinner-accent) / .4); color: hsl(var(--dinner-accent));
