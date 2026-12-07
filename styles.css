@@ -787,18 +787,19 @@ section { position: relative; }
   .q { grid-template-columns: 44px 1fr auto; padding: 22px 0; }
   .q__check { width: 32px; height: 32px; }
   .questions, .how, .app, .mission, .about { padding: 90px 0; }
-  /* Menyn följer med medan man bläddrar förbi telefonen */
-  .app__inner { gap: 0; }
-  .app__copy { display: contents; }
+  /* Menyn fästs under toppraden medan telefonen syns (script.js). Fast läge i stället för
+     sticky: på iPhone hackar sticky mot den fasta toppraden. */
   .segmented {
     display: grid; width: 100%;
-    position: sticky; top: calc(var(--nav-h) + 10px); z-index: 10;
-    will-change: transform; /* eget lager, annars hackar den på iPhone */
     background: linear-gradient(hsl(var(--dinner-accent) / .08), hsl(var(--dinner-accent) / .08)), hsl(var(--section-alt));
     box-shadow: 0 8px 20px -12px hsl(var(--dinner-accent) / .5);
   }
+  .segmented.is-docked {
+    position: fixed; top: calc(var(--nav-h) + 10px); left: 24px; right: 24px;
+    width: auto; margin: 0; z-index: 49; transition: opacity .25s;
+  }
+  .segmented.is-docked.is-past { opacity: 0; pointer-events: none; }
   .segmented button { padding: 0 8px; }
-  .phone-wrap { margin-top: 48px; }
   .phone { width: 300px; height: 610px; zoom: .82; }
   .download { padding: 90px 0 116px; }
   .qr-card { width: 280px; }

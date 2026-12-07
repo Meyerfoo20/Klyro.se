@@ -410,6 +410,28 @@ window.addEventListener('scroll', onScroll, { passive: true });
   });
   window.addEventListener('resize', () => place(tabs.find((t) => t.getAttribute('aria-selected') === 'true')));
   requestAnimationFrame(() => select(tabs[0]));
+
+  // Mobil: fäst menyn under toppraden medan man bläddrar förbi telefonen
+  const mq = matchMedia('(max-width: 720px)');
+  const phoneWrap = document.querySelector('.phone-wrap');
+  const ph = document.createElement('div');
+  seg.before(ph);
+  const mt = parseFloat(getComputedStyle(seg).marginTop);
+  let queued = false;
+  const dock = () => {
+    queued = false;
+    const top = nav.offsetHeight + 10;
+    const h = seg.offsetHeight;
+    const docked = seg.classList.contains('is-docked');
+    const natural = docked ? ph.getBoundingClientRect().top + mt : seg.getBoundingClientRect().top;
+    const on = mq.matches && natural <= top;
+    seg.classList.toggle('is-docked', on);
+    seg.classList.toggle('is-past', on && phoneWrap.getBoundingClientRect().bottom < top + h + 40);
+    ph.style.height = on ? h + mt + 'px' : '0';
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(dock); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
 })();
 
 /* ---------- Demo: Veckan ---------- */
