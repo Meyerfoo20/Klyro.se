@@ -410,139 +410,314 @@ window.addEventListener('scroll', onScroll, { passive: true });
   });
   window.addEventListener('resize', () => place(tabs.find((t) => t.getAttribute('aria-selected') === 'true')));
   requestAnimationFrame(() => select(tabs[0]));
+
+  // Mobil: fäst menyn under toppraden medan man bläddrar förbi telefonen
+  const mq = matchMedia('(max-width: 720px)');
+  const phoneWrap = document.querySelector('.phone-wrap');
+  const ph = document.createElement('div');
+  seg.before(ph);
+  const mt = parseFloat(getComputedStyle(seg).marginTop);
+  let queued = false;
+  const dock = () => {
+    queued = false;
+    const top = nav.offsetHeight + 10;
+    const h = seg.offsetHeight;
+    const docked = seg.classList.contains('is-docked');
+    const natural = docked ? ph.getBoundingClientRect().top + mt : seg.getBoundingClientRect().top;
+    const on = mq.matches && natural <= top;
+    seg.classList.toggle('is-docked', on);
+    seg.classList.toggle('is-past', on && phoneWrap.getBoundingClientRect().bottom < top + h + 40);
+    ph.style.height = on ? h + mt + 'px' : '0';
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(dock); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
 })();
+
+/* ---------- Demo i telefonen: samma skärmar som appen (MiddagVecka, MiddagInkop, MiddagReceptSteg) ---------- */
+// Rätterna är exempelrätter ur appens receptbank, bilderna appens egna (assets/recept/NN.jpg).
+const DISHES = {
+  '01': ['Ugnslax med citronsmör, broccoli och potatis', 30],
+  '04': ['Linscurry med pumpa, kokos och lime', 40],
+  '15': ['Kreolsk kycklinggryta med paprika och ris', 40],
+  '08': ['Köttbullar med potatis, gräddsås och lingon', 45],
+  '06': ['Vegotacos med svarta bönor, majs och picklad rödlök', 25],
+  '19': ['Pasta puttanesca med tonfisk', 20],
+  '27': ['Frittata med potatis, spenat och fetaost', 35],
+  '16': ['Sej med brynt smör, citron och dillpotatis', 30],
+  '23': ['Halloumi med bulgursallad och citrusröra', 25],
+  '41': ['Linsbolognese med pasta', 40],
+  '45': ['Svampstroganoff med ris', 30],
+  '52': ['Kycklingfajitas i majstortillas med guacamole', 30],
+  '65': ['Svamprisotto med ärtor och citron', 40],
+  '09': ['Lax Asian style med broccoli, lime och cashew', 30],
+  '14': ['Chili sin carne med rökig paprika, lime och avokado', 45],
+};
+const pic = (id) => `assets/recept/${id}.jpg`;
+const gotoTab = (key) => document.querySelector(`.segmented [data-tab="${key}"]`).click();
+document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => gotoTab(b.dataset.goto)));
 
 /* ---------- Demo: Veckan ---------- */
 (() => {
-  const days = ['Mån', 'Tis', 'Ons', 'Tors', 'Fre', 'Lör', 'Sön'];
-  const pool = [
-    ['Ugnsbakad lax', 'potatis, citron och dill'],
-    ['Kycklinggryta', 'med ris och grönsaker'],
-    ['Linssoppa', 'med morötter och bröd'],
-    ['Tacos', 'med bönor och färska grönsaker'],
-    ['Pasta med tomatsås', 'och rostad paprika'],
-    ['Köttbullar', 'potatismos och lingon'],
-    ['Grönsakssoppa', 'med kikärtor'],
-    ['Fiskgratäng', 'med broccoli'],
-    ['Omelett', 'med spenat och sallad'],
-    ['Wok', 'med nudlar och grönsaker'],
-    ['Ugnsrostad kyckling', 'med rotfrukter'],
-    ['Halloumisallad', 'med quinoa'],
-  ];
-  const ul = document.getElementById('week');
-  const current = [0, 1, 2, 3, 4, 5, 6];
-  let next = 7;
-  const today = 0;
-  const swapIcon = '<svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>';
+  const DAYS = ['Måndag', 'Tisdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lördag', 'Söndag'];
+  const MONTHS = ['jan', 'feb', 'mars', 'april', 'maj', 'juni', 'juli', 'aug', 'sep', 'okt', 'nov', 'dec'];
+  // Veckans sju rätter först, sedan de som Byt och svep tar fram (egen lista: siffernycklar sorteras om i ett objekt).
+  const pool = ['01', '04', '15', '08', '06', '19', '27', '16', '23', '41', '45', '52', '65', '09', '14'];
+  const now = new Date();
+  const today = (now.getDay() + 6) % 7;
+  const mon = new Date(now); mon.setDate(now.getDate() - today);
+  const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+  const fmt = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+  document.getElementById('weekRange').textContent = `mån ${fmt(mon)} – sön ${fmt(sun)}`;
 
-  days.forEach((d, i) => {
-    const li = document.createElement('li');
-    li.className = 'day' + (i === today ? ' is-today' : '');
-    li.innerHTML = `<span class="day__d">${d}</span>
-      <span class="day__name"><span>${pool[current[i]][0]}<small>${pool[current[i]][1]}</small></span></span>
-      <button class="swap" type="button" aria-label="Byt middag på ${d}">${swapIcon}</button>`;
-    li.querySelector('.swap').addEventListener('click', (e) => {
-      const btn = e.currentTarget;
-      current[i] = next % pool.length;
-      next++;
-      // undvik dubletter
-      while (current.filter((c) => c === current[i]).length > 1) { current[i] = next % pool.length; next++; }
-      const name = li.querySelector('.day__name');
-      name.innerHTML = `<span class="flip">${pool[current[i]][0]}<small>${pool[current[i]][1]}</small></span>`;
-      btn.classList.toggle('spin');
-      li.classList.remove('is-today');
+  // Kvällar före i dag är lagade, resten planerade (som appen mitt i en vecka).
+  const nights = DAYS.map((_, i) => ({ id: pool[i], status: i < today ? 'cooked' : 'planned' }));
+  let open = today, nextDish = DAYS.length, swapped = null;
+  const ul = document.getElementById('week');
+  const counts = document.getElementById('weekCounts');
+
+  const swap = (i, dir) => {
+    const used = new Set(nights.map((n) => n.id));
+    let id;
+    do { id = pool[nextDish++ % pool.length]; } while (used.has(id));
+    nights[i].id = id;
+    swapped = { i, dir };
+    render();
+  };
+
+  const render = () => {
+    const cooked = nights.filter((n) => n.status === 'cooked').length;
+    const skipped = nights.filter((n) => n.status === 'skipped').length;
+    const left = nights.filter((n, i) => n.status === 'planned' && i >= today).length;
+    counts.textContent = `${cooked} ${cooked === 1 ? 'lagad' : 'lagade'} · ${skipped} ${skipped === 1 ? 'hoppad' : 'hoppade'} · ${left} kvar`;
+    ul.innerHTML = '';
+    nights.forEach((n, i) => {
+      const [title, min] = DISHES[n.id];
+      const day = i === today ? 'I kväll' : DAYS[i];
+      const future = i >= today;
+      const state = n.status === 'cooked' ? 'Lagad ✓' : n.status === 'skipped' ? 'Hoppar över' : future ? `${min} min` : null;
+      const meta = state ? `${day} · ${state}` : day;
+      const dim = n.status !== 'planned' ? ' is-dim' : '';
+      const nameCls = n.status === 'skipped' ? ' is-struck' : '';
+      const isOpen = open === i;
+      const li = document.createElement('li');
+      if (isOpen) {
+        li.className = 'is-open';
+        const actions = n.status === 'cooked' || n.status === 'skipped'
+          ? '<div class="k-row2"><button type="button" class="k-pill k-pill--sec" data-act="undo">Ångra</button></div>'
+          : future ? '<div class="k-row2"><button type="button" class="k-pill k-pill--sec" data-act="swap">Byt</button><button type="button" class="k-pill k-pill--sec" data-act="skip">Hoppa över</button></div>' : '';
+        li.innerHTML = `<div class="k-open">
+          <button type="button" class="k-dish" aria-expanded="true">
+            <span class="k-hover"><img class="k-plate${dim}" src="${pic(n.id)}" alt="" width="112" height="112" style="width:112px;height:112px" /></span>
+            <span class="k-dish__text"><span class="k-label">${meta}</span><span class="k-dish__name${nameCls}">${title}</span></span>
+          </button>
+          <button type="button" class="k-pill" data-act="recipe">Visa recept <span aria-hidden="true">→</span></button>
+          ${actions}
+          ${i === today && n.status === 'planned' ? '<button type="button" class="k-pill k-pill--sec" data-act="cooked">Jag har lagat den</button>' : ''}
+        </div>`;
+      } else {
+        li.innerHTML = `<button type="button" class="k-dish k-night" aria-expanded="false">
+          <img class="k-plate${dim}" src="${pic(n.id)}" alt="" width="52" height="52" style="width:52px;height:52px" />
+          <span class="k-dish__text"><span class="k-label">${meta}</span><span class="k-dish__name${nameCls}">${title}</span></span>
+          <span class="k-chev" aria-hidden="true">⌄</span></button>`;
+      }
+      const row = li.querySelector('.k-dish');
+      if (swapped && swapped.i === i && !reduceMotion) {
+        row.style.setProperty('--from', `${swapped.dir * -40}px`);
+        row.classList.add('k-swapin');
+      }
+      // Tryck förstorar kvällen (en i taget), svep åt sidan byter rätt (bara planerade kvällar från i dag).
+      let x0 = null, y0 = 0, dx = 0, dragged = false;
+      const canSwipe = n.status === 'planned' && future;
+      row.addEventListener('pointerdown', (e) => { if (canSwipe) { x0 = e.clientX; y0 = e.clientY; dx = 0; dragged = false; } });
+      row.addEventListener('pointermove', (e) => {
+        if (x0 === null) return;
+        dx = e.clientX - x0;
+        if (!dragged && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) { dragged = true; row.setPointerCapture(e.pointerId); }
+        if (dragged) row.style.transform = `translateX(${dx}px)`;
+      });
+      const end = () => {
+        if (x0 === null) return;
+        x0 = null;
+        if (dragged && Math.abs(dx) > 60) swap(i, Math.sign(dx));
+        else row.style.transform = '';
+      };
+      row.addEventListener('pointerup', end);
+      row.addEventListener('pointercancel', end);
+      row.addEventListener('click', () => {
+        if (dragged) { dragged = false; return; }
+        open = isOpen ? null : i; swapped = null; render();
+      });
+      li.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => {
+        const act = b.dataset.act;
+        if (act === 'recipe') { if (n.id === '01') gotoTab('recipe'); return; }
+        if (act === 'swap') return swap(i, 1);
+        n.status = act === 'skip' ? 'skipped' : act === 'cooked' ? 'cooked' : 'planned';
+        swapped = null; render();
+      }));
+      ul.appendChild(li);
     });
-    ul.appendChild(li);
-  });
+    swapped = null;
+  };
+  render();
 })();
 
 /* ---------- Demo: Inköpslista ---------- */
 (() => {
+  // Varor och mängder ur receptbanken (4 portioner): Ugnslax (01), Linscurry (04), Kreolsk kycklinggryta (15).
+  const AISLES = ['Grönsaker', 'Frukt', 'Kött och chark', 'Fisk och skaldjur', 'Mejeri', 'Vegetariskt och veganskt', 'Bröd och spannmål', 'Nötter och frön', 'Såser och tillbehör', 'Övrigt'];
+  const ICON = {
+    'Grönsaker': 'M5 19c0-8 5-13 14-14 0 9-5 14-14 14zM5 19l8-8',
+    'Frukt': 'M12 8c-2-2-7-1-7 4 0 4 3 8 5 8 1 0 1-.6 2-.6s1 .6 2 .6c2 0 5-4 5-8 0-5-5-6-7-4zM12 8c0-2 1-3.5 3-4',
+    'Kött och chark': 'M6 8c3-4 10-4 12 1 1.5 4-2 8-6 9-4 1-8-1-8-5 0-2 1-3.5 2-5zM14.5 11.5a1.5 1.5 0 1 0 .01 0',
+    'Fisk och skaldjur': 'M3 12c3-5 9-6 14-2l4-3v10l-4-3c-5 4-11 3-14-2zM8 11.5h.01',
+    'Mejeri': 'M8 3h8v3l2 3v12H6V9l2-3zM6 9h12M9 14h6',
+    'Vegetariskt och veganskt': 'M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z',
+    'Bröd och spannmål': 'M4 11a4 4 0 0 1 4-5h8a4 4 0 0 1 4 5v7H4zM9 6v3M13 6v3',
+    'Såser och tillbehör': 'M10 3h4v4l2 3v11H8V10l2-3zM8 14h8',
+  };
   const items = [
-    ['Laxfilé', '4 st'], ['Potatis', '1 kg'], ['Citron', '2 st'], ['Dill', '1 kruka'],
-    ['Kycklingfilé', '600 g'], ['Ris', '1 paket'], ['Röda linser', '500 g'], ['Morötter', '1 kg'],
-  ];
-  const ul = document.getElementById('list');
-  const meter = document.getElementById('listMeter');
-  const count = document.getElementById('listCount');
-  document.getElementById('listTotal').textContent = items.length;
-  const undo = document.getElementById('undo');
-  const undoText = document.getElementById('undoText');
-  const basket = document.querySelector('.basket');
-  const drop = document.getElementById('basketDrop');
-  let lastLi = null, undoTimer;
+    ['Laxfilé', '500 g', 'Fisk och skaldjur', ['01']],
+    ['Kycklinglårfilé', '600 g', 'Kött och chark', ['15']],
+    ['Potatis', '800 g', 'Grönsaker', ['01']],
+    ['Broccoli', '400 g', 'Grönsaker', ['01']],
+    ['Pumpa', '500 g', 'Grönsaker', ['04']],
+    ['Paprika', '375 g', 'Grönsaker', ['15']],
+    ['Citron', '1 st', 'Frukt', ['01']],
+    ['Lime', '1 st', 'Frukt', ['04']],
+    ['Smör', '40 g', 'Mejeri', ['01']],
+    ['Röda linser', '250 g', 'Vegetariskt och veganskt', ['04']],
+    ['Basmatiris', '280 g', 'Bröd och spannmål', ['04']],
+    ['Krossade tomater', '800 g', 'Såser och tillbehör', ['04', '15']],
+  ].map(([name, amount, aisle, ids], key) => ({ key, name, amount, aisle, ids, inBasket: false }));
+  const total = items.length;
+  // Korgens platser (x, y, form) i den ordning de fylls, som appens Basket.tsx.
+  const SPOTS = [[40, 86, 0], [58, 87, 1], [76, 86, 2], [93, 87, 0], [33, 71, 1], [50, 72, 0], [67, 71, 3], [84, 72, 1],
+    [100, 70, 0], [30, 56, 2], [47, 56, 1], [64, 57, 0], [81, 56, 1], [99, 56, 3], [44, 40, 3], [64, 38, 2], [84, 41, 0]];
+  const basketItems = (n) => (n <= 0 ? 0 : Math.max(1, Math.round((Math.min(n, total) / total) * SPOTS.length)));
+  const shape = ([x, y, s], cls) => (s === 0 ? `<circle class="${cls}" cx="${x}" cy="${y}" r="9"/>`
+    : s === 1 ? `<rect class="${cls}" x="${x - 8}" y="${y - 9}" width="16" height="18" rx="3"/>`
+    : s === 2 ? `<rect class="${cls}" x="${x - 5}" y="${y - 14}" width="10" height="26" rx="4"/>`
+    : `<path class="${cls}" d="M${x - 9} ${y + 8}c0-10 6-16 18-17 0 11-7 17-18 17z"/>`);
+  const check = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+  const chev = '<svg class="k-fold__chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+  const short = (id) => DISHES[id][0].split(' med ')[0];
 
-  const update = () => {
-    const done = ul.querySelectorAll('.is-done').length;
-    count.textContent = done;
-    meter.style.width = (done / items.length) * 100 + '%';
+  const $ = (id) => document.getElementById(id);
+  const list = $('list'), basketCard = $('basketCard'), basketIn = $('basketIn'), basketG = $('basketItems');
+  const undo = $('undo'), undoText = $('undoText');
+  const closed = new Set();
+  let basketOpen = false, shownItems = 0, lastNow = null, last = null, undoTimer, busy = false;
+
+  const row = (it, on) => `<li><button type="button" class="k-item${on ? ' is-on' : ''}" data-key="${it.key}" aria-pressed="${on}">
+    <span class="k-ring${on ? ' is-on' : ''}">${on ? check : ''}</span>
+    <span class="k-item__text"><span class="k-item__name">${it.name}</span> <span class="k-item__amount">${it.amount}</span>
+    ${on ? '' : `<span class="k-for">${it.ids.map((id) => `<img src="${pic(id)}" alt="" />`).join('')}<span>Behövs till: ${it.ids.map(short).join(', ')}</span></span>`}</span>
+  </button></li>`;
+
+  const render = () => {
+    const buy = items.filter((i) => !i.inBasket), inB = items.filter((i) => i.inBasket);
+    const left = buy.length;
+    $('shopHead').innerHTML = left > 0
+      ? `<span class="k-hero__num">${left}</span> <span class="k-hero__unit">${left === 1 ? 'vara kvar' : 'varor kvar'}</span>`
+      : '<span class="k-hero__done">Allt är handlat</span>';
+    $('shopCount').textContent = `${inB.length} av ${total} i korgen`;
+    $('listMeter').style.transform = `scaleX(${inB.length / total})`;
+    $('shopTip').hidden = !(left > 0 && inB.length === 0);
+
+    // Korgen: nya saker faller i och korgen gungar till.
+    const count = basketItems(inB.length);
+    basketG.innerHTML = SPOTS.slice(0, count).map((s, i) => shape(s, `k-bi${i >= shownItems && !reduceMotion ? ' is-new' : ''}`)).join('');
+    if (count > shownItems && !reduceMotion) { basketIn.classList.remove('is-sway'); void basketIn.offsetWidth; basketIn.classList.add('is-sway'); }
+    shownItems = count;
+
+    const groups = AISLES.map((a) => [a, buy.filter((i) => i.aisle === a)]).filter(([, r]) => r.length);
+    const now = groups[0]?.[0];
+    list.innerHTML = groups.map(([aisle, rows]) => {
+      const open = !closed.has(aisle);
+      return `<section class="k-card${aisle === now ? ' is-now' : ''}${aisle === now && lastNow !== null && lastNow !== now ? ' is-tilt' : ''}">
+        <button type="button" class="k-fold" data-aisle="${aisle}" aria-expanded="${open}">
+          <span class="k-chip"><svg viewBox="0 0 24 24"><path d="${ICON[aisle]}"/></svg></span>
+          <span class="k-fold__title">${aisle}</span>
+          ${aisle === now ? '<span class="k-now">Nu</span>' : ''}<span class="k-left">${rows.length} kvar</span>${chev}
+        </button>
+        ${open ? `<ul class="k-rows">${rows.map((r) => row(r, false)).join('')}</ul>` : ''}
+      </section>`;
+    }).join('');
+    lastNow = now ?? null;
+
+    basketCard.innerHTML = inB.length ? `<section class="k-basketcard">
+      <button type="button" class="k-fold" data-aisle="basket" aria-expanded="${basketOpen}">
+        <span class="k-fold__title">Bockade varor · ${inB.length}</span><span class="k-left">Tryck för att lägga tillbaka</span>${chev}
+      </button>
+      ${basketOpen ? `<ul class="k-rows">${inB.map((r) => row(r, true)).join('')}</ul>` : ''}
+    </section>` : '';
   };
 
-  items.forEach(([name, qty]) => {
-    const li = document.createElement('li');
-    li.innerHTML = `<button type="button" class="item" aria-pressed="false">
-      <span class="item__box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-      <span class="item__label">${name}</span><small>${qty}</small></button>`;
-    const btn = li.firstElementChild;
-    btn.addEventListener('click', () => {
-      const on = !btn.classList.contains('is-done');
-      btn.classList.toggle('is-done', on);
-      btn.setAttribute('aria-pressed', String(on));
-      update();
-      if (on) {
-        if (!reduceMotion) {
-          const f = document.createElement('span');
-          f.className = 'fall';
-          drop.appendChild(f);
-          setTimeout(() => { f.remove(); basket.classList.remove('bump'); void basket.offsetWidth; basket.classList.add('bump'); }, 650);
-        }
-        lastLi = btn;
-        undoText.textContent = `${name} i korgen`;
-        undo.classList.add('is-up');
-        clearTimeout(undoTimer);
-        undoTimer = setTimeout(() => undo.classList.remove('is-up'), 3200);
-      }
-    });
-    ul.appendChild(li);
-  });
+  const showUndo = (text, it, back) => {
+    last = { it, back };
+    undoText.textContent = text;
+    undo.classList.add('is-up');
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(() => undo.classList.remove('is-up'), 4000);
+  };
 
-  document.getElementById('undoBtn').addEventListener('click', () => {
-    if (lastLi) {
-      lastLi.classList.remove('is-done');
-      lastLi.setAttribute('aria-pressed', 'false');
-      update();
-    }
+  // Tryck på en vara: ringen bockas, raden glider undan till Bockade varor. Tryck där lägger tillbaka den.
+  const move = (btn) => {
+    if (busy) return;
+    const it = items[btn.dataset.key];
+    const to = !it.inBasket;
+    const done = () => {
+      it.inBasket = to; busy = false; render();
+      showUndo(to ? `${it.name} ligger i korgen` : `${it.name} ska köpas`, it, !to);
+    };
+    if (reduceMotion) return done();
+    busy = true;
+    if (to) { btn.classList.add('is-on'); btn.querySelector('.k-ring').classList.add('is-on'); btn.querySelector('.k-ring').innerHTML = check; }
+    btn.parentElement.classList.add('is-going');
+    setTimeout(done, 380);
+  };
+
+  $('shopHead').closest('.k-shop').addEventListener('click', (e) => {
+    const item = e.target.closest('.k-item');
+    if (item) return move(item);
+    const fold = e.target.closest('.k-fold');
+    if (!fold) return;
+    const a = fold.dataset.aisle;
+    if (a === 'basket') basketOpen = !basketOpen;
+    else if (closed.has(a)) closed.delete(a); else closed.add(a);
+    render();
+  });
+  $('undoBtn').addEventListener('click', () => {
+    if (last) { last.it.inBasket = last.back; last = null; render(); }
     undo.classList.remove('is-up');
   });
-  update();
+  render();
 })();
 
-/* ---------- Demo: Recept ---------- */
+/* ---------- Demo: Recept (Börja laga, ett steg i taget) ---------- */
 (() => {
+  // Stegen i "Ugnslax med citronsmör, broccoli och potatis" (appens receptbank, recept 01).
   const steps = [
-    ['Sätt ugnen på 200°', 'Skölj potatisen och dela den i klyftor.', '2 min'],
-    ['Rosta potatisen', 'Lägg potatisen på en plåt med olja och salt. In i ugnen.', '25 min'],
-    ['Förbered laxen', 'Lägg laxen i en form. Riv över citronskal och krydda.', '5 min'],
-    ['In med laxen', 'Sätt in laxen när potatisen har tio minuter kvar.', '12 min'],
-    ['Servera', 'Toppa med dill och en klyfta citron. Dags att äta.', ''],
+    'Sätt ugnen på 200 grader. Skala potatisen om du vill, dela stora potatisar så att bitarna blir lika stora och lägg dem i en kastrull med kallt saltat vatten.',
+    'Koka upp på hög värme, sänk till medelvärme och koka cirka 20 minuter, tills en kniv glider lätt in.',
+    'Medan potatisen kokar: lägg laxen i en ugnsform, salta och peppra. Dela broccolin i buketter och vänd dem med olivoljan och lite salt på en plåt.',
+    'När potatisen har kokat i 5 minuter (ugnen är då varm): sätt in laxen mitt i ugnen och baka 15 minuter.',
+    'När laxen har varit inne 5 minuter: ställ in broccoliplåten bredvid och rosta de sista 10 minuterna, tills kanterna blir krispiga.',
+    'Medan laxen och broccolin är i ugnen: smält smöret på svag värme. Rör ner rivet skal från citronen, 1 msk citronsaft och hackad dill, och skär resten av citronen i klyftor.',
+    'Laxen är klar när den är ljusrosa rakt igenom och flagnar lätt med en gaffel. Häll av potatisen, häll citronsmöret över laxen och servera med potatis, broccoli och citronklyftor.',
   ];
-  const box = document.getElementById('recipe');
-  const now = document.getElementById('stepNow');
-  const prev = document.getElementById('stepPrev');
-  const next = document.getElementById('stepNext');
-  document.getElementById('stepTotal').textContent = steps.length;
+  const $ = (id) => document.getElementById(id);
+  const box = $('recipe'), now = $('stepNow'), prev = $('stepPrev'), next = $('stepNext'), segs = $('stepSegs');
+  $('stepTotal').textContent = $('stepCount').textContent = steps.length;
+  segs.innerHTML = steps.map(() => '<span><i></i></span>').join('');
   let idx = 0, card = null;
 
   const build = (i) => {
-    const [title, text, time] = steps[i];
-    const last = i === steps.length - 1;
     const el = document.createElement('div');
-    el.className = 'rcard';
-    el.innerHTML = `<span class="rcard__num">${String(i + 1).padStart(2, '0')}</span>
-      <h5>${title}</h5><p>${text}</p>
-      ${last ? '<svg class="done-ring" viewBox="0 0 110 110"><circle cx="55" cy="55" r="48"/><path d="M36 56l13 13 25-26"/></svg>' : ''}
-      <div class="rcard__timer">${time ? `<span class="mono-label">Tid · ${time}</span>` : '<span class="mono-label">Klart</span>'}</div>
-      <div class="rcard__progress">${steps.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>`;
+    el.className = 'k-box k-step';
+    el.innerHTML = `<div class="k-step__num" aria-hidden="true">${i + 1}</div><p>${steps[i]}</p>
+      ${i === steps.length - 1 ? '<span class="k-done" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M3 14l7 7 13-15"/></svg></span>' : ''}`;
     return el;
   };
 
@@ -551,13 +726,14 @@ window.addEventListener('scroll', onScroll, { passive: true });
     const dir = to > idx ? 1 : -1;
     const el = build(to);
     if (card && !reduceMotion) {
-      el.classList.add(dir > 0 ? 'from-right' : 'to-left');
-      box.appendChild(el);
       const old = card;
+      el.classList.add(dir > 0 ? 'from-r' : 'from-l');
+      old.classList.add('is-out');
+      box.appendChild(el);
       requestAnimationFrame(() => requestAnimationFrame(() => {
-        el.classList.remove('from-right', 'to-left');
-        old.classList.add(dir > 0 ? 'to-left' : 'from-right');
-        setTimeout(() => old.remove(), 600);
+        el.classList.remove('from-r', 'from-l');
+        old.classList.add(dir > 0 ? 'from-l' : 'from-r');
+        setTimeout(() => old.remove(), 450);
       }));
     } else {
       if (card) card.remove();
@@ -565,13 +741,36 @@ window.addEventListener('scroll', onScroll, { passive: true });
     }
     card = el; idx = to;
     now.textContent = idx + 1;
+    segs.querySelectorAll('i').forEach((s, k) => s.classList.toggle('on', k <= idx));
     prev.disabled = idx === 0;
-    next.textContent = idx === steps.length - 1 ? 'Börja om' : 'Nästa steg';
+    next.textContent = idx === steps.length - 1 ? 'Klar' : 'Nästa';
   };
 
   next.addEventListener('click', () => (idx === steps.length - 1 ? go(0) : go(idx + 1)));
   prev.addEventListener('click', () => go(idx - 1));
   go(0);
+
+  // Alla steg: tryck på ett steg bockar av det.
+  const listEl = $('stepList');
+  listEl.innerHTML = steps.map((s, n) => `<li style="--i:${n}"><button type="button" aria-pressed="false"><span class="k-dot" aria-hidden="true">${n + 1}</span><span class="k-steplist__text">${s}</span></button></li>`).join('');
+  listEl.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const li = b.parentElement, on = !li.classList.contains('is-done');
+    li.classList.toggle('is-done', on);
+    b.setAttribute('aria-pressed', String(on));
+    b.firstElementChild.textContent = on ? '✓' : [...listEl.children].indexOf(li) + 1;
+  });
+
+  const tabs = $('cookTabs');
+  const view = (v) => {
+    tabs.classList.toggle('is-all', v === 'all');
+    tabs.querySelectorAll('button').forEach((b) => { const on = b.dataset.view === v; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
+    $('cookOne').hidden = v !== 'one';
+    $('cookAll').hidden = v !== 'all';
+  };
+  tabs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => view(b.dataset.view)));
+  $('stepDone').addEventListener('click', () => { view('one'); go(0); });
 })();
 
 /* ---------- Veckogenerator (smakprov) + inköpslista ---------- */
