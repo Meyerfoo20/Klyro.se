@@ -793,6 +793,7 @@ section { position: relative; }
   .segmented {
     display: grid; width: 100%;
     position: sticky; top: calc(var(--nav-h) + 10px); z-index: 10;
+    will-change: transform; /* eget lager, annars hackar den på iPhone */
     background: linear-gradient(hsl(var(--dinner-accent) / .08), hsl(var(--dinner-accent) / .08)), hsl(var(--section-alt));
     box-shadow: 0 8px 20px -12px hsl(var(--dinner-accent) / .5);
   }
