@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Klyro – Kom igång</title>
+  <meta name="description" content="Upptäck Klyro och gör veckans middagar enklare." />
+  <meta name="theme-color" content="#F2EDE3" />
+  <link rel="icon" type="image/png" href="assets/klyro-mark.png" />
+  <link rel="apple-touch-icon" href="assets/klyro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@550&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .demo-hero { min-height: 100svh; padding: calc(var(--nav-h) + 70px) 0 90px; display:flex; align-items:center; overflow:hidden; }
+    .demo-hero .grid-bg { mask-image:radial-gradient(ellipse 70% 65% at 70% 45%,#000 15%,transparent 78%); }
+    .demo-hero__inner { position:relative; display:grid; grid-template-columns:1fr .82fr; gap:clamp(42px,8vw,120px); align-items:center; }
+    .demo-kicker { margin-bottom:22px; }
+    .demo-title { font-size:clamp(48px,7vw,88px); line-height:.98; letter-spacing:-.045em; max-width:9ch; }
+    .demo-title em { color:hsl(var(--dinner-accent)); font-style:normal; }
+    .demo-intro { max-width:43ch; margin:26px 0 0; color:hsl(var(--dinner-muted)); font-size:19px; }
+    .demo-form-card { padding:clamp(26px,4vw,42px); background:hsl(var(--dinner-card)); border:1px solid hsl(var(--dinner-border)); border-radius:22px; box-shadow:0 28px 80px -48px hsl(var(--dinner-accent)/.45); }
+    .demo-form-card h2 { font-size:30px; margin:12px 0 8px; }
+    .demo-form-card > p { margin:0 0 26px; color:hsl(var(--dinner-muted)); font-size:15px; }
+    .demo-field { display:grid; gap:8px; margin-top:17px; }
+    .demo-field label { font-family:var(--dinner-font-mono); font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:hsl(var(--dinner-muted)); }
+    .demo-field input { width:100%; height:52px; border:1px solid hsl(var(--dinner-border)); border-radius:10px; padding:0 15px; background:hsl(var(--dinner-bg)/.55); color:hsl(var(--ink)); font:inherit; font-size:16px; transition:border-color .2s,box-shadow .2s; }
+    .demo-field input:focus { outline:none; border-color:hsl(var(--dinner-accent)); box-shadow:0 0 0 3px hsl(var(--dinner-accent)/.1); }
+    .demo-submit { width:100%; margin-top:25px; border:0; cursor:pointer; }
+    .demo-privacy { display:block; margin-top:14px; text-align:center; color:hsl(var(--dinner-muted)); font-size:12px; }
+    .download-state { display:none; }
+    .download-state.is-visible { display:block; animation:demoIn .65s var(--dinner-ease-in) both; }
+    .form-state.is-hidden { display:none; }
+    .download-hero { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center; }
+    .download-hero h2 { font-size:clamp(34px,4vw,48px); margin:14px 0; }
+    .download-hero p { color:hsl(var(--dinner-muted)); margin:0; }
+    .download-panel { min-height:270px; padding:28px; display:flex; flex-direction:column; justify-content:space-between; background:hsl(var(--dinner-bg)); border:1px solid hsl(var(--dinner-border)); border-radius:16px; }
+    .download-panel img { width:62px; height:62px; object-fit:contain; border-radius:15px; }
+    .download-panel .pill { width:100%; }
+    .demo-content { padding:120px 0; }
+    .demo-content--alt { background:hsl(var(--section-alt)); }
+    .demo-section-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:46px; }
+    .demo-section-head .section-title { max-width:13ch; }
+    .demo-section-head > p { max-width:35ch; color:hsl(var(--dinner-muted)); margin:0 0 5px; }
+    .showcase-grid { display:grid; grid-template-columns:1.25fr .75fr .75fr; grid-template-rows:250px 250px; gap:16px; }
+    .media-placeholder { position:relative; min-height:240px; border:1px solid hsl(var(--dinner-border)); border-radius:18px; overflow:hidden; background:linear-gradient(145deg,hsl(var(--dinner-card)),hsl(var(--section-alt))); display:flex; align-items:center; justify-content:center; }
+    .media-placeholder::before,.media-placeholder::after { content:""; position:absolute; border:1px solid hsl(var(--dinner-accent)/.15); border-radius:50%; width:300px; height:300px; }
+    .media-placeholder::after { width:210px; height:210px; }
+    .media-placeholder--video { grid-row:1 / span 2; min-height:100%; }
+    .media-placeholder--image { min-height:100%; }
+    .media-placeholder__label { position:relative; z-index:1; display:grid; justify-items:center; gap:12px; text-align:center; color:hsl(var(--dinner-muted)); padding:18px; }
+    .media-placeholder__label svg { width:34px; height:34px; stroke:hsl(var(--dinner-accent)); fill:none; stroke-width:1.4; }
+    .media-placeholder__label span { font-family:var(--dinner-font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
+    .media-placeholder--video .media-placeholder__label svg { width:48px; height:48px; }
+    .demo-feature-row { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:18px; }
+    .demo-feature { padding:28px; background:hsl(var(--dinner-card)); border:1px solid hsl(var(--dinner-border)); border-radius:16px; }
+    .demo-feature__num { color:hsl(var(--dinner-accent)); font-family:var(--dinner-font-mono); font-size:12px; }
+    .demo-feature h3 { margin:24px 0 10px; font-size:23px; }
+    .demo-feature p { margin:0; color:hsl(var(--dinner-muted)); font-size:15px; }
+    .demo-footer { padding:36px 0; background:hsl(var(--ink)); color:hsl(var(--dinner-bg)); }
+    .demo-footer__inner { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .demo-footer .brand__lyro { color:#D49B60; }
+    .demo-footer small { color:hsl(var(--dinner-bg)/.6); }
+    @keyframes demoIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+    @media(max-width:850px) { .demo-hero__inner { grid-template-columns:1fr; gap:42px; } .demo-title { max-width:11ch; } .demo-form-card { max-width:620px; } .download-state { max-width:720px; } }
+    @media(max-width:650px) { .demo-hero { padding:calc(var(--nav-h) + 54px) 0 70px; } .demo-title { font-size:clamp(46px,13vw,68px); } .download-hero { grid-template-columns:1fr; } .download-panel { min-height:220px; } .demo-content { padding:78px 0; } .demo-section-head { display:block; } .demo-section-head > p { margin-top:18px; } .showcase-grid { grid-template-columns:1fr 1fr; grid-template-rows:260px 180px 180px; } .media-placeholder--video { grid-column:1 / -1; grid-row:auto; min-height:260px; } .media-placeholder--image { min-height:180px; } .demo-feature-row { grid-template-columns:1fr; } .demo-footer__inner { align-items:flex-start; flex-direction:column; } }
+    @media(prefers-reduced-motion:reduce) { .download-state.is-visible { animation:none; } }
+  </style>
+</head>
+<body>
+  <header class="nav is-scrolled" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="brand brand--nav" aria-label="Klyro, till början">
+        <img src="assets/klyro-k.svg" alt="" class="brand__k" width="210" height="296" />
+        <span class="brand__lyro" aria-hidden="true">lyro</span>
+      </a>
+      <nav class="nav__links" aria-label="Huvudmeny">
+        <a href="#upplevelsen">Upplevelsen</a>
+        <a href="#klyro">Om Klyro</a>
+      </nav>
+      <a href="#top" class="pill pill--primary pill--sm">Kom igång</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="demo-hero">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="wrap demo-hero__inner">
+        <div class="demo-copy">
+          <h1 class="demo-title">Mer tid för <span style="color: #D49B60;">livet.</span></h1>
+          <p class="demo-intro">Upptäck ett enklare sätt att planera veckans middagar. Lämna dina uppgifter så får du tillgång till Klyro och kan komma igång direkt.</p>
+        </div>
+
+        <div class="demo-form-card">
+          <div class="form-state" id="formState">
+            <span class="mono-label">Kom igång med Klyro</span>
+            <h2>Välkommen till en enklare vecka.</h2>
+            <p>Fyll i dina uppgifter för att fortsätta till nedladdningen och hjälpa till att utvecklare Klyro.</p>
+            <form id="leadForm">
+              <div class="demo-field">
+                <label for="fullName">Namn</label>
+                <input id="fullName" name="name" type="text" autocomplete="name" placeholder="Ditt namn" required />
+              </div>
+              <div class="demo-field">
+                <label for="email">E-post</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="namn@exempel.se" required />
+              </div>
+              <div class="demo-field">
+                <label for="phone">Telefonnummer</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="070 000 00 00" required />
+              </div>
+              <button class="pill pill--primary demo-submit" type="submit">Fortsätt <span class="arrow">→</span></button>
+              <small class="demo-privacy">Dina uppgifter används för att komma igång med Klyro.</small>
+            </form>
+          </div>
+
+          <div class="download-state" id="downloadState" aria-live="polite">
+            <span class="mono-label"><span class="dot"></span> Du är redo</span>
+            <div class="download-hero">
+              <div>
+                <h2>Din vardag. Lite mer <em style="color:hsl(var(--dinner-accent));font-style:normal">Klyro.</em></h2>
+                <p>Veckans middagar, inköpslistan och recepten samlade på ett ställe. Klyro hjälper dig att äta bra utan att behöva planera allt själv.</p>
+              </div>
+              <div class="download-panel">
+                <div>
+                  <img src="assets/klyro-mark.png" alt="Klyros appikon" />
+                  <p class="mono-label" style="margin-top:18px">Klyro · Appen</p>
+                </div>
+                <a class="pill pill--primary" href="https://apps.apple.com/app/id6757339595" target="_blank" rel="noopener">Ladda ned appen <span class="arrow">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-content demo-content--alt" id="upplevelsen">
+      <div class="wrap">
+        <div class="demo-section-head">
+          <div>
+            <p class="mono-label">En ny rutin, på dina villkor</p>
+            <h2 class="section-title">Bra mat ska passa in i livet.</h2>
+          </div>
+          <p>En genomtänkt upplevelse som gör vardagens matbeslut lite enklare – från första planeringen till sista tuggan.</p>
+        </div>
+        <div class="showcase-grid">
+          <div class="media-placeholder media-placeholder--video" aria-label="Plats för en video">
+            <div class="media-placeholder__label"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span>01 · Huvudvideo</span></div>
+          </div>
+          <div class="media-placeholder media-placeholder--image" aria-label="Plats för bild ett">
+            <div class="media-placeholder__label"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>02 · Bild</span></div>
+          </div>
+          <div class="media-placeholder media-placeholder--image" aria-label="Plats för bild två">
+            <div class="media-placeholder__label"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>03 · Bild</span></div>
+          </div>
+          <div class="media-placeholder media-placeholder--image" aria-label="Plats för bild tre">
+            <div class="media-placeholder__label"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>04 · Bild</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-content" id="klyro">
+      <div class="wrap">
+        <p class="mono-label">Det här är Klyro</p>
+        <h2 class="section-title">Mindre planering. Mer riktig mat.</h2>
+        <div class="demo-feature-row">
+          <article class="demo-feature"><span class="demo-feature__num">01 / PLANERA</span><h3>En färdig vecka</h3><p>Få middagarna planerade utifrån vad du tycker om och vill äta.</p></article>
+          <article class="demo-feature"><span class="demo-feature__num">02 / HANDLA</span><h3>En lista som följer med</h3><p>Inköpslistan skapas utifrån veckans rätter och samlar allt på ett ställe.</p></article>
+          <article class="demo-feature"><span class="demo-feature__num">03 / LAGA</span><h3>Steg för steg</h3><p>Följ recepten i din egen takt och byt enkelt när planerna ändras.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-footer">
+    <div class="wrap demo-footer__inner">
+      <a href="#top" class="brand brand--nav" aria-label="Klyro, till toppen"><img src="assets/klyro-k.svg" alt="" class="brand__k" width="210" height="296" /><span class="brand__lyro">lyro</span></a>
+      <small>© <span id="year"></span> Klyro · Att äta bra ska vara enkelt.</small>
+      <a href="#top" class="text-link" style="color:hsl(var(--dinner-bg))">Till toppen ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('leadForm');
+    const formState = document.getElementById('formState');
+    const downloadState = document.getElementById('downloadState');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      formState.classList.add('is-hidden');
+      downloadState.classList.add('is-visible');
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('is-scrolled', window.scrollY > 12), { passive: true });
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
